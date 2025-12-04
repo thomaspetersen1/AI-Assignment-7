@@ -18,7 +18,7 @@ label_test = data[n-num_test:,-1]
 # ----------------------- #
 # --- Hyper-Parameter --- #
 # ----------------------- #
-k_values = [0,0,0,0,0]
+k_values = [2, 5, 20, 50, 150]
 # m_values = [0,0,0,0,0]
 
 er_train_k = []
@@ -26,16 +26,18 @@ er_test_k = []
 for k in k_values: 
     
     # train a MLP classification model 
-    # ......        
-    # ......
-    # ......
+    mlp = MLPClassifier(hidden_layer_sizes=(k,k,k,k,k), 
+                        max_iter=1000, random_state=42)
+    
+    mlp.fit(sample_train, label_train)
     
     # evaluate training error and testing error 
-    # ......
-    # ......
-    # ......
-    # er_train = ...
-    # er_test = ...
+    pred_train = mlp.predict(sample_train)
+    pred_test = mlp.predict(sample_test)
+
+    er_train = 1 - accuracy_score(label_train, pred_train)
+    er_test = 1 - accuracy_score(label_test, pred_test)
+
     er_train_k.append(er_train)
     er_test_k.append(er_test)
    
@@ -45,5 +47,7 @@ plt.plot(k_values,er_test_k, label='Testing Error')
 plt.xlabel('k value') # need to change it to "m" value for figure 2
 plt.ylabel('Classification Error')
 plt.legend()
+plt.title("Figure 1: Layer Size on MLP")
+plt.show()
 
 
